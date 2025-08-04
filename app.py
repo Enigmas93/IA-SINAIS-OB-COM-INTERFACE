@@ -25,9 +25,14 @@ base_dir = os.path.dirname(os.path.abspath(__file__))
 template_dir = os.path.join(base_dir, 'templates')
 static_dir = os.path.join(base_dir, 'static')
 
-app = Flask(__name__, 
-           template_folder=template_dir,
-           static_folder=static_dir)
+BASE_DIR = os.path.abspath(os.path.dirname(__file__))
+PARENT_DIR = os.path.abspath(os.path.join(BASE_DIR, os.pardir))
+
+app = Flask(
+    __name__,
+    template_folder=os.path.join(PARENT_DIR, 'templates'),
+    static_folder=os.path.join(PARENT_DIR, 'static')
+)
 
 # Log template and static directories for debugging
 logger = logging.getLogger(__name__)
